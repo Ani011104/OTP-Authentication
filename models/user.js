@@ -8,9 +8,9 @@ const userSchema = mongoose.Schema({
         unique: true,
         validate: {
             validator: function (v) {
-                return /^[6-9]\d{9}$/.test(v);
+                return /^91[6-9]\d{9}$/.test(v);
             },
-            message: props => `${props.value} is not a valid Indian phone number!`
+            message: props => `${props.value} is not a valid phone number! Must start with 91.`
         }
     },
     username: {

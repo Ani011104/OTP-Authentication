@@ -8,9 +8,9 @@ const otpSchema = mongoose.Schema({
         unique: true,
         validate: {
             validator: function (v) {
-                return /^[6-9]\d{9}$/.test(v);
+                return /^91[6-9]\d{9}$/.test(v);
             },
-            message: props => `${props.value} is not a valid Indian phone number!`
+            message: props => `${props.value} is not a valid phone number! Must start with 91.`
         }
     },
     otpHashed: {
@@ -19,7 +19,8 @@ const otpSchema = mongoose.Schema({
     },
     expiresAt: {
         type: Date,
-        required: true
+        required: true,
+        index: { expires: 0 } // Document deletes when expiresAt is reached
     }
 })
 
